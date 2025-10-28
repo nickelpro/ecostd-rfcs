@@ -58,7 +58,7 @@ implementations, only document and formalize the facts as they exist in build
 systems and stdlibs today. To that end it reproduces the format described in
 P3286 exactly.
 
-This RFC neither adds nor substracts anything to the format as originally
+This RFC neither adds nor subtracts anything to the format as originally
 proposed, and is strongly opposed to any modifications. Further innovations
 should be deferred to future RFCs that update the version and/or revision of
 P3286 files appropriately.
@@ -112,8 +112,8 @@ pre-built library.
 
 === Format
 
-The file will be encoded in JSON{fn-4} and the data model is described in this
-paper as a JSON Schema{fn-5}. As it happens for P1689R5, the format will also
+The file will be encoded in JSON{fn-4}, and the data model is described in this
+paper as a JSON Schema{fn-5}. Just like with P1689R5, the format will also
 require that file paths must be constrained to valid UTF-8 sequences.
 
 ==== Schema
@@ -127,7 +127,7 @@ used.
   "$schema": "",
   "$id": "http://example.com/root.json",
   "type": "object",
-  "title": "WG21 SG15 C++ Module Metatadata Format",
+  "title": "Ecostd C++ Module Metadata Format",
   "definitions": {
     "vendor": {
       "$id": "#vendor",
@@ -147,7 +147,7 @@ used.
       "minLength": 1
     },
     "preprocessor-define": {
-      "$ird": "#preprocessor-define",
+      "$id": "#preprocessor-define",
       "type": "object",
       "description": "a definition to be set in the preprocessor",
       "required": [
@@ -187,7 +187,7 @@ used.
         },
         "system-include-directories": {
           "type": "array",
-          "description": "An array of paths that need to be appended to the compilation include path as system locations, same semantics as appending-isystem in gcc and clang.",
+          "description": "An array of paths that need to be appended to the compilation include path as system locations, same semantics as appending -isystem in gcc and clang.",
           "items": {
             "$ref": "#/definitions/datablock"
           }
@@ -326,10 +326,10 @@ with additional preprocessor requirements.
 
 The build system will get the path to this file by either asking the toolchain
 or an underlying package manager for it. The path provided to this file should
-be used as-is, without any additional symbolic link resolution.
+be used as is, without any additional symbolic link resolution.
 
 Any file or directory referenced by the metadata file in relative form should be
-considered relative to the path provided, any relative path in the metadata file
+considered relative to the path provided. Any relative path in the metadata file
 will be resolved based on the path provided by the toolchain or package manager.
 
 [#prior-art]
